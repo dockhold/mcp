@@ -32,8 +32,11 @@ user's computer only from Verified organizations. Keep that folder to the
 plugin's own files (manifest, `.mcp.json`, skills, icon); the directory
 refuses scripts and instruction files in it. Its skill is a copy of
 `skills/deploy/SKILL.md` that differs only in the sign-in lines: change both
-in the same PR. Raise the `version` in both `plugin.json` files with any
-change to either plugin.
+in the same PR. The sign-in lines also carry each skill's own `DOCKHOLD_REF`:
+`agent-skill` in the root skill (Cursor, Gemini and other clients load it),
+`claude-plugin` in the Claude Code copy. Keep them different, or one
+client's sign-ups are counted as the other's. Raise the `version` in both
+`plugin.json` files with any change to either plugin.
 
 ## Workflow for "put this app online"
 

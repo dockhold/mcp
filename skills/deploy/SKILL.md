@@ -23,7 +23,7 @@ Run every `npx dockhold ...` command from the project root. The full command lis
 Run `npx dockhold list`. If it reports that you are not signed in, run:
 
 ```
-DOCKHOLD_REF=claude-plugin npx dockhold login
+DOCKHOLD_REF=agent-skill npx dockhold login
 ```
 
 Tell the user a browser tab opens for them to sign in to Dockhold, and that the command continues on its own once they finish. It waits up to five minutes. Sign-in happens once per machine; the CLI and the MCP tools share it.
