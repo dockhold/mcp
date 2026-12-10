@@ -1,6 +1,6 @@
 # Dockhold for Claude Code
 
-Put the project you are working on online. Say "put this online" and Claude uploads the current folder to [Dockhold](https://dockhold.eu), builds it there, and gives you a live HTTPS URL. After that, Claude can read the app's status and logs, set variables, and resize the app and its database.
+Put the project you are working on online. Say "put this online" and Claude uploads the current folder to [Dockhold](https://dockhold.eu), builds it there, and gives you a live HTTPS URL. After that, Claude can look after the app through Dockhold's tools.
 
 You need a Dockhold account. The free tier needs no card. Uploading a folder also needs Node.js 18.19 or newer on your computer.
 
@@ -20,35 +20,40 @@ You need a Dockhold account. The free tier needs no card. Uploading a folder als
 ## What is in the plugin
 
 - **The `deploy` skill**, one text file with the steps Claude follows. It does not send Claude to any web page for instructions.
-- **A connection to Dockhold's MCP server** at `https://api.dockhold.eu/mcp`, run by Dockhold.
+- **A connection to Dockhold's MCP server** at `https://api.dockhold.eu/mcp`, run by Dockhold. Its tools can:
+  - list your apps and read their status, logs and resource use
+  - list the GitHub repositories you connected to Dockhold, and deploy from a repository or from files Claude sends
+  - restart and rebuild apps, set and remove variables, and resize apps and databases
+  - add storage to an app, or remove it, which erases the files in it
+  - store secrets and attach them to apps, if you allow that when you sign in. No tool returns a stored secret's value.
 
 The plugin has no hooks, no scripts and no program of its own.
 
 ## What it runs
 
-To upload a folder, the skill has Claude run Dockhold's own command-line tool from npm, at one fixed version: `npx dockhold@0.2.6`. Its source is at [github.com/dockhold/cli](https://github.com/dockhold/cli). The skill uses its `login`, `list`, `deploy` and `logs` commands. A newer version is used only when a new version of this plugin names it.
+To upload a folder, the skill has Claude run Dockhold's own command-line tool, downloaded from npm, at one fixed version: `npx dockhold@0.2.6`. Its source is at [github.com/dockhold/cli](https://github.com/dockhold/cli). The skill uses its `login`, `list`, `deploy` and `logs` commands. A newer version is used only when a new version of this plugin names it.
 
-The first deploy writes `.dockhold/app.json` in your project, which records which app the folder belongs to, and adds `.dockhold/` to your `.gitignore` if there is one.
+The first deploy writes `.dockhold/app.json` in your project, which records which app the folder belongs to, and adds `.dockhold/` to your `.gitignore` if there is one. While it uploads, the tool keeps a packed copy of the folder in your system's temporary folder, then deletes it.
 
 If the project needs a `Dockerfile` or a small fix to start on Dockhold, Claude makes that change in your project.
 
 ## What it sends, and where
 
-Everything goes to Dockhold, the service you are deploying to.
+Everything goes to Dockhold, the service you are deploying to. Project uploads go straight to the file storage Dockhold uses, through a link made for that upload. The [privacy policy](https://app.dockhold.eu/legal?tab=privacy) names the companies Dockhold works with.
 
-- **Your project folder, when you deploy.** Dockhold needs the files to build and run the app. Left out of every upload: `.git`, `node_modules`, and any file or folder whose name starts with `.env`. Files your `.gitignore` or `.dockholdignore` exclude are left out too.
+- **Your project folder, when you deploy.** Dockhold needs the files to build and run the app. It always leaves out `.git`, `node_modules`, and any file or folder whose name starts with `.env`. It also leaves out what the `.gitignore` files in that folder and below it exclude. A `.gitignore` in a parent folder does not count. Everything else is uploaded, so if a key or password sits in a file with another name, list that file in a `.dockholdignore` in the folder you deploy. A line that starts with `!` in `.dockholdignore` brings a file back.
 - **The app's name and settings**, such as the variables you ask Claude to set.
-- **The details of each tool call**, such as which app's logs to read.
-- **A label, `claude-plugin`, when you sign in with the command-line tool**, so Dockhold can count sign-ups that came from this plugin.
+- **The details of each tool call**, such as which app's logs to read, or the files Claude deploys through a tool.
+- **A short label when you sign in**, such as `claude-plugin`, so Dockhold can count where sign-ups come from.
 
 ## Signing in
 
 There are two sign-ins, both in your browser on Dockhold's site. You never paste a password or a token into the chat.
 
-- **The command-line tool** signs in the first time you deploy a folder. It saves an access token on your computer in `~/.config/dockhold/config.json`, which on macOS and Linux only your user can read. The token expires after 90 days.
+- **The command-line tool** signs in the first time you deploy a folder. It saves an access token on your computer in `~/.config/dockhold/config.json`, which on macOS and Linux only your user can read. The token expires after 90 days. If `DOCKHOLD_TOKEN` is set in your environment, the tool uses that token instead.
 - **The MCP server** uses OAuth. Run `/mcp`, pick `dockhold`, and approve what Claude may do on your account.
 
-End either one at any time under API tokens in the [Dockhold dashboard](https://app.dockhold.eu).
+End either one at any time under API tokens in the [Dockhold dashboard](https://app.dockhold.eu). It stops working at once. The saved file stays on your computer until you delete it.
 
 API keys and passwords your app needs are added in the dashboard, under Secrets. The skill tells Claude not to ask for them in the chat.
 
