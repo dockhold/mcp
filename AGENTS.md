@@ -29,8 +29,10 @@ The Claude Code plugin lives in `claude-plugin/`, the folder submitted to
 the Claude plugin directory. Its `.mcp.json` names the remote server below,
 never a local command: the directory accepts a server that runs on the
 user's computer only from Verified organizations. Keep that folder to the
-plugin's own files (manifest, `.mcp.json`, skills, icon); the directory
-refuses scripts and instruction files in it. Its skill is a copy of
+plugin's own files (manifest, `.mcp.json`, skills, icon, `README.md`); the
+directory refuses scripts and instruction files in it. Its `README.md` tells
+users and the directory's reviewers what the plugin runs, sends and stores:
+change it in the same PR as any of those. Its skill is a copy of
 `skills/deploy/SKILL.md` that differs only in the sign-in lines and the
 line on storing secrets (the two connections sign in differently): change
 both in the same PR. The sign-in lines also carry each skill's own `DOCKHOLD_REF`:
@@ -38,6 +40,12 @@ both in the same PR. The sign-in lines also carry each skill's own `DOCKHOLD_REF
 `claude-plugin` in the Claude Code copy. Keep them different, or one
 client's sign-ups are counted as the other's. Raise the `version` in both
 `plugin.json` files with any change to either plugin.
+
+Two directory rules for both skills. Every `npx dockhold` command names one
+exact CLI version (`npx dockhold@0.2.6`), never a bare name, a range or
+`@latest`; to move to a newer CLI, change it in both skills, in
+`claude-plugin/README.md` and in the Claude Code part of `README.md`. And a skill never sends the agent to a web page for
+instructions: what it needs is written in the skill.
 
 ## Workflow for "put this app online"
 
