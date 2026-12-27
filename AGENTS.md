@@ -42,9 +42,10 @@ client's sign-ups are counted as the other's. Raise the `version` in both
 `plugin.json` files with any change to either plugin.
 
 Two directory rules for both skills. Every `npx dockhold` command names one
-exact CLI version (`npx dockhold@0.2.6`), never a bare name, a range or
+exact CLI version (`npx dockhold@0.3.1`), never a bare name, a range or
 `@latest`; to move to a newer CLI, change it in both skills, in
-`claude-plugin/README.md` and in the Claude Code part of `README.md`. And a skill never sends the agent to a web page for
+`claude-plugin/README.md`, in the Claude Code part of `README.md` and in
+`server.json` (raise that file's own `version` too). And a skill never sends the agent to a web page for
 instructions: what it needs is written in the skill.
 
 ## Workflow for "put this app online"
@@ -74,7 +75,10 @@ deployment.
 ## Secrets
 
 API keys, passwords, and connection strings never go through
-`set_app_variable` (the tool rejects them) or `--env`. Direct the user to the
+`set_app_variable` or `--env`. Neither refuses one, so check before you call:
+the value is stored as a plain variable, and at most `set_app_variable` adds a
+note when the name looks like a secret. A setting whose name only sounds
+secret, such as `AUTH_ENABLED=true`, is fine as a plain variable. Direct the user to the
 Secrets section of the dashboard, where they add the value and attach it to
 the app. Do not store a secret through the tools: the value would pass through the
 conversation, and the CLI's sign-in cannot write secrets at all.
