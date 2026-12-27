@@ -75,8 +75,8 @@ deployment.
 ## Secrets
 
 API keys, passwords, and connection strings never go through
-`set_app_variable` or `--env`. Neither refuses one, so check before you call:
-the value is stored as a plain variable, and at most `set_app_variable` adds a
+`set_app_variable` or `--env`. Neither refuses a value
+because it is a secret, so check before you call: the value is stored as a plain variable, and at most `set_app_variable` adds a
 note when the name looks like a secret. A setting whose name only sounds
 secret, such as `AUTH_ENABLED=true`, is fine as a plain variable. Direct the user to the
 Secrets section of the dashboard, where they add the value and attach it to
