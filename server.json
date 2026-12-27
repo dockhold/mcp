@@ -3,7 +3,7 @@
   "name": "eu.dockhold/dockhold",
   "title": "Dockhold",
   "description": "Deploy your project to a live HTTPS URL from your AI tool; read logs, set variables, resize apps.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "websiteUrl": "https://dockhold.eu/docs/recipes/deploy-from-your-ai-tool",
   "repository": {
     "url": "https://github.com/dockhold/mcp",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "dockhold",
-      "version": "0.2.6",
+      "version": "0.3.1",
       "transport": {
         "type": "stdio"
       },

@@ -2,7 +2,7 @@
 
 Put the project you are working on online. Say "put this online" and Claude uploads the current folder to [Dockhold](https://dockhold.eu), builds it there, and gives you a live HTTPS URL. After that, Claude can look after the app through Dockhold's tools.
 
-You need a Dockhold account. The free tier needs no card. Uploading a folder also needs Node.js 18.19 or newer on your computer.
+You need a Dockhold account. The free tier needs no card. Uploading a folder also needs Node.js 22 or newer on your computer.
 
 ## Install
 
@@ -31,9 +31,9 @@ The plugin has no hooks, no scripts and no program of its own.
 
 ## What it runs
 
-To upload a folder, the skill has Claude run Dockhold's own command-line tool, downloaded from npm, at one fixed version: `npx dockhold@0.2.6`. Its source is at [github.com/dockhold/cli](https://github.com/dockhold/cli). The skill uses its `login`, `list`, `deploy` and `logs` commands. A newer version is used only when a new version of this plugin names it.
+To upload a folder, the skill has Claude run Dockhold's own command-line tool, downloaded from npm, at one fixed version: `npx dockhold@0.3.1`. Its source is at [github.com/dockhold/cli](https://github.com/dockhold/cli). The skill uses its `login`, `list`, `deploy` and `logs` commands. A newer version is used only when a new version of this plugin names it.
 
-The first deploy writes `.dockhold/app.json` in your project, which records which app the folder belongs to, and adds `.dockhold/` to your `.gitignore` if there is one. While it uploads, the tool keeps a packed copy of the folder in your system's temporary folder, then deletes it.
+The first deploy writes `.dockhold/app.json` in your project, which records which app the folder belongs to (for a build output folder such as `dist`, a file under `.dockhold/folders/` in the project), and adds `.dockhold/` to your `.gitignore` if there is one. While it uploads, the tool keeps a packed copy of the folder in your system's temporary folder, then deletes it.
 
 If the project needs a `Dockerfile` or a small fix to start on Dockhold, Claude makes that change in your project.
 
@@ -41,7 +41,7 @@ If the project needs a `Dockerfile` or a small fix to start on Dockhold, Claude 
 
 Everything goes to Dockhold, the service you are deploying to. Project uploads go straight to the file storage Dockhold uses, through a link made for that upload. The [privacy policy](https://app.dockhold.eu/legal?tab=privacy) names the companies Dockhold works with.
 
-- **Your project folder, when you deploy.** Dockhold needs the files to build and run the app. It always leaves out `.git`, `node_modules`, and any file or folder whose name starts with `.env`. It also leaves out what the `.gitignore` files in that folder and below it exclude. A `.gitignore` in a parent folder does not count. Everything else is uploaded, so if a key or password sits in a file with another name, list that file in a `.dockholdignore` in the folder you deploy. A line that starts with `!` in `.dockholdignore` brings a file back.
+- **Your project folder, when you deploy.** Dockhold needs the files to build and run the app. It always leaves out `.git`, `node_modules`, any file or folder whose name starts with `.env`, and value files such as `prod.env` unless your `.dockholdignore` names them. It also leaves out what your `.gitignore` files exclude: those in that folder, below it, and above it up to the top of the git repository, and the repository's own `.git/info/exclude`. The ignore file from your personal git settings is not read. Everything else is uploaded, so if a key or password sits in a file with another name, list that file in a `.dockholdignore` in the folder you deploy. A line that starts with `!` in `.dockholdignore` brings a file back. A value file needs a line with its exact name, and a name that starts with `.env` never comes back.
 - **The app's name and settings**, such as the variables you ask Claude to set.
 - **The details of each tool call**, such as which app's logs to read, or the files Claude deploys through a tool.
 - **A short label when you sign in**, such as `claude-plugin`, so Dockhold can count where sign-ups come from.

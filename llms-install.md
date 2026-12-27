@@ -6,7 +6,7 @@ Dockhold deploys a folder or a GitHub repository to a live HTTPS URL. This repos
 
 - Do not clone this repository, run `npm install`, or build anything. The server is the published npm package `dockhold`, started with `npx`.
 - Do not ask the user for an API key or token. None goes into the config. Sign-in happens once in the browser.
-- Requirement: Node.js 18.19 or newer (`node --version`). If it is older or missing, tell the user and stop.
+- Requirement: Node.js 22 or newer (`node --version`). If it is missing, tell the user and stop. If it is older, tell the user to update it: the server may still start, with a warning.
 
 ## Steps
 
